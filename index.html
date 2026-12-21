@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>문자 앱 열기</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", sans-serif;
+      background: #f6f7f5;
+      color: #181a18;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      box-sizing: border-box;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border: 1px solid #e3e6e1;
+      border-radius: 16px;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    h1 { margin: 0 0 8px; font-size: 18px; }
+    .meta { font-size: 13px; color: #656b65; margin-bottom: 14px; word-break: break-all; }
+    .preview {
+      background: #f0f2ee;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 14px;
+      white-space: pre-wrap;
+      margin-bottom: 16px;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      text-align: center;
+      text-decoration: none;
+      background: #1b6b46;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 14px;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>문자 앱 열기</h1>
+    <div class="meta" id="phoneInfo">수신 번호 확인 중...</div>
+    <div class="preview" id="bodyPreview"></div>
+    <a class="btn" id="smsLink" href="#">문자 앱 열기</a>
+  </div>
+  <script>
+    (function () {
+      const hash = window.location.hash ? window.location.hash.slice(1) : "";
+      const params = new URLSearchParams(hash);
+      const phone = (params.get("to") || "").replace(/[^0-9+,]/g, "");
+      const body = params.get("body") || "";
+      if (window.location.hash && window.history && window.history.replaceState) {
+        try {
+          window.history.replaceState(null, "", window.location.pathname + window.location.search);
+        } catch (e) {}
+      }
+      document.getElementById("phoneInfo").textContent = phone ? ("받는 사람: " + phone) : "수신 번호가 없습니다";
+      document.getElementById("bodyPreview").textContent = body || "(문자 내용 없음)";
+      if (phone) {
+        document.getElementById("smsLink").href = "sms:" + phone + "?&body=" + encodeURIComponent(body);
+      }
+    })();
+  </script>
+</body>
+</html>
